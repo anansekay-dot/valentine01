@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanda 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4e88, #ff99ac);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Pacifico', cursive;
+        overflow: hidden;
+        color: #fff;
+        text-align: center;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        width: 90%;
+        max-width: 400px;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .countdown {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #fff;
+        color: #e91e63;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #333;
+        color: #fff;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 20px;
+        display: none;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    .heart {
+        position: absolute;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .firework {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(8); opacity: 0; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Amanda 💕</h1>
+    <h2>Will You Be My Valentine? 💖</h2>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+
+    <div class="message" id="message">
+        You just made me the happiest man alive, Amanda! 💕🥰
+    </div>
+
+    <div class="footer">
+        Forever yours, Kweku ❤️
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Impossible No Button
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Floating Hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Fireworks
+    function createFirework(x, y) {
+        for (let i = 0; i < 20; i++) {
+            const firework = document.createElement("div");
+            firework.classList.add("firework");
+            firework.style.background = `hsl(${Math.random()*360},100%,50%)`;
+            firework.style.left = x + "px";
+            firework.style.top = y + "px";
+            document.body.appendChild(firework);
+            setTimeout(() => firework.remove(), 1000);
+        }
+    }
+
+    yesBtn.addEventListener("click", (e) => {
+        message.style.display = "block";
+        createFirework(e.clientX, e.clientY);
+    });
+
+    // Countdown to Feb 14
+    function updateCountdown() {
+        const now = new Date();
+        let year = now.getFullYear();
+        const valentine = new Date(`February 14, ${year} 00:00:00`);
+
+        if (now > valentine) {
+            valentine.setFullYear(year + 1);
+        }
+
+        const diff = valentine - now;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            `Countdown to Valentine’s Day: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+</script>
+
+</body>
+</html>
